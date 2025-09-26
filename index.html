@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>طلب دعم فني</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      z-index: 1;
+    }
+    
+    .form-box {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 30px;
+      width: 100%;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: transform 0.3s ease;
+    }
+    
+    .form-box:hover {
+      transform: translateY(-5px);
+    }
+    
+    .form-box h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 600;
+      text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      position: relative;
+      padding-bottom: 10px;
+    }
+    
+    .form-box h2::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 50%;
+      transform: translateX(50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, #00c3ff, #0080ff);
+      border-radius: 3px;
+    }
+    
+    .input-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    .input-icon {
+      position: absolute;
+      top: 50%;
+      right: 15px;
+      transform: translateY(-50%);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 18px;
+    }
+    
+    input, textarea {
+      width: 100%;
+      padding: 15px 45px 15px 15px;
+      border-radius: 12px;
+      font-size: 16px;
+      border: none;
+      outline: none;
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: all 0.3s ease;
+    }
+    
+    input:focus, textarea:focus {
+      background-color: rgba(255, 255, 255, 0.18);
+      border-color: rgba(0, 195, 255, 0.6);
+      box-shadow: 0 0 0 3px rgba(0, 195, 255, 0.2);
+    }
+    
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    
+    textarea::placeholder, input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+    
+    .file-input-container {
+      position: relative;
+      margin-top: 25px;
+    }
+    
+    .file-input-label {
+      display: block;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.3);
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .file-input-label:hover {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: rgba(0, 195, 255, 0.6);
+    }
+    
+    .file-input-label i {
+      margin-left: 8px;
+    }
+    
+    #userimage {
+      display: none;
+    }
+    
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #00c3ff, #0080ff);
+      color: white;
+      font-weight: 600;
+      font-size: 17px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 20px;
+      box-shadow: 0 5px 15px rgba(0, 131, 255, 0.4);
+    }
+    
+    .submit-btn:hover {
+      background: linear-gradient(135deg, #00a1d3, #0066cc);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 131, 255, 0.5);
+    }
+    
+    .contact-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 25px;
+    }
+    
+    .contact-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .contact-btn i {
+      margin-left: 8px;
+      font-size: 18px;
+    }
+    
+    .telegram-btn {
+      background: linear-gradient(135deg, #0088cc, #00a8e8);
+      color: white;
+    }
+    
+    .telegram-btn:hover {
+      background: linear-gradient(135deg, #0077b3, #0099d4);
+      transform: translateY(-2px);
+    }
+    
+    .whatsapp-btn {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: white;
+    }
+    
+    .whatsapp-btn:hover {
+      background: linear-gradient(135deg, #1ebe5d, #0e7a6d);
+      transform: translateY(-2px);
+    }
+    
+    .floating-icons {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 0;
+    }
+    
+    .floating-icons div {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 15s linear infinite;
+      bottom: -50px;
+    }
+    
+    .floating-icons div:nth-child(1) {
+      left: 10%;
+      width: 50px;
+      height: 50px;
+      animation-duration: 20s;
+    }
+    
+    .floating-icons div:nth-child(2) {
+      left: 20%;
+      width: 30px;
+      height: 30px;
+      animation-duration: 18s;
+      animation-delay: 2s;
+    }
+    
+    .floating-icons div:nth-child(3) {
+      left: 35%;
+      width: 60px;
+      height: 60px;
+      animation-duration: 25s;
+      animation-delay: 4s;
+    }
+    
+    .floating-icons div:nth-child(4) {
+      left: 50%;
+      width: 35px;
+      height: 35px;
+      animation-duration: 16s;
+      animation-delay: 1s;
+    }
+    
+    .floating-icons div:nth-child(5) {
+      left: 70%;
+      width: 45px;
+      height: 45px;
+      animation-duration: 22s;
+      animation-delay: 3s;
+    }
+    
+    .floating-icons div:nth-child(6) {
+      left: 85%;
+      width: 55px;
+      height: 55px;
+      animation-duration: 19s;
+      animation-delay: 5s;
+    }
+    
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-1000px) rotate(720deg);
+        opacity: 0;
+      }
+    }
+    
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      padding: 15px 25px;
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      transform: translateX(150%);
+      transition: transform 0.4s ease;
+      z-index: 1000;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    @media (max-width: 600px) {
+      .form-box {
+        padding: 20px;
+      }
+      
+      .contact-buttons {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-icons">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+  
+  <div class="container">
+    <div class="form-box">
+      <h2><i class="fas fa-headset"></i> طلب دعم فني</h2>
+      
+      <div class="input-group">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" id="username" placeholder="يوزرك في التليجرام" required>
+      </div>
+      
+      <div class="input-group">
+        <i class="fas fa-comment-dots input-icon"></i>
+        <textarea id="userissue" placeholder="اشرح مشكلتك بالتفصيل..." required></textarea>
+      </div>
+      
+      <div class="file-input-container">
+        <label for="userimage" class="file-input-label">
+          <i class="fas fa-camera"></i> أرفق صورة للمشكلة (اختياري)
+        </label>
+        <input type="file" id="userimage" accept="image/*">
+      </div>
+      
+      <button class="submit-btn" onclick="sendSupportRequest()">
+        <i class="fas fa-paper-plane"></i> إرسال الطلب
+      </button>
+      
+      <div class="contact-buttons">
+        <a class="contact-btn telegram-btn" href="https://t.me/AAA_HH7MD" target="_blank">
+          <i class="fab fa-telegram"></i> تواصل عبر التليجرام
+        </a>
+        <a class="contact-btn whatsapp-btn" href="https://wa.me/218916457849" target="_blank">
+          <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- الأغنية تعمل في الخلفية -->
+  <audio id="backgroundSound" preload="auto" loop>
+    <source src="https://files.catbox.moe/dleei2.m4a" type="audio/mp4">
+    متصفحك لا يدعم تشغيل الصوت.
+  </audio>
+
+  <div class="notification" id="notification"></div>
+
+  <script>
+    // تشغيل الأغنية بعد أول تفاعل مع الصفحة
+    const bgSound = document.getElementById("backgroundSound");
+    document.addEventListener("click", () => {
+      bgSound.play().catch(e => console.log("تشغيل تلقائي مرفوض من المتصفح"));
+    }, { once: true });
+
+    // عرض الإشعارات
+    function showNotification(message, isSuccess = true) {
+      const notification = document.getElementById("notification");
+      notification.textContent = message;
+      notification.style.background = isSuccess 
+        ? "linear-gradient(135deg, #4CAF50, #45a049)" 
+        : "linear-gradient(135deg, #f44336, #d32f2f)";
+      
+      notification.classList.add("show");
+      
+      setTimeout(() => {
+        notification.classList.remove("show");
+      }, 4000);
+    }
+
+    function sendSupportRequest() {
+      const name = document.getElementById("username").value;
+      const issue = document.getElementById("userissue").value;
+      const image = document.getElementById("userimage").files[0];
+
+      if (!name || !issue) {
+        showNotification("⚠️ يرجى ملء جميع الحقول المطلوبة!", false);
+        return;
+      }
+
+      // إيقاف الأغنية عند الإرسال
+      bgSound.pause();
+      bgSound.currentTime = 0;
+
+      const token = "8395043310:AAHKt9ORMhgBFkZMDhlOtnr8OyRClX048Ek";
+      const chat_id = "7814779996";
+
+      // تنسيق المشكلة كاقتباس
+      const formattedIssue = issue.split('\n').map(line => `> ${line}`).join('\n');
+      
+      if (image) {
+        const formData = new FormData();
+        formData.append("chat_id", chat_id);
+        formData.append("caption", `📨 طلب دعم فني مع صورة\n\n👤 يوزر التليجرام: ${name}\n\n📝 المشكلة:\n${formattedIssue}\n\n📎 تم إرفاق صورة مع الطلب`);
+        formData.append("photo", image);
+        formData.append("parse_mode", "Markdown");
+
+        fetch(`https://api.telegram.org/bot${token}/sendPhoto`, {
+          method: "POST",
+          body: formData
+        }).then(res => {
+          if (res.ok) {
+            showNotification("✅ تم إرسال الطلب مع الصورة بنجاح!");
+            // إعادة تعيين النموذج بعد الإرسال الناجح
+            document.getElementById("username").value = "";
+            document.getElementById("userissue").value = "";
+            document.getElementById("userimage").value = "";
+          } else {
+            showNotification("❌ فشل في إرسال الصورة.", false);
+          }
+        }).catch(err => {
+          console.error("Error:", err);
+          showNotification("❌ حدث خطأ أثناء الإرسال!", false);
+        });
+      } else {
+        const message = `📨 طلب دعم فني\n\n👤 يوزر التليجرام: ${name}\n\n📝 المشكلة:\n${formattedIssue}`;
+        
+        fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ 
+            chat_id, 
+            text: message,
+            parse_mode: "Markdown"
+          })
+        }).then(res => {
+          if (res.ok) {
+            showNotification("✅ تم إرسال الطلب بنجاح!");
+            // إعادة تعيين النموذج بعد الإرسال الناجح
+            document.getElementById("username").value = "";
+            document.getElementById("userissue").value = "";
+            document.getElementById("userimage").value = "";
+          } else {
+            showNotification("❌ فشل في إرسال الطلب.", false);
+          }
+        }).catch(err => {
+          console.error("Error:", err);
+          showNotification("❌ حدث خطأ أثناء الإرسال!", false);
+        });
+      }
+    }
+  </script>
+</body>
+</html>
